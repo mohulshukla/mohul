@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import NebulaAnimation from './components/NebulaAnimation';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-[var(--background)]">
+      <NebulaAnimation />
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-6 py-8">
         {/* Welcome Section */}
