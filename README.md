@@ -1,2 +1,1 @@
-# mohul
-Personal website
+Personal Website for Mohul Shukla
