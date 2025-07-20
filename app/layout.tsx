@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mohul's Personal Website",
-  description: "Welcome to my personal website - an interactive iPhone experience",
+  title: "Mohul's Portfolio",
+  description: "Personal blog",
 };
 
 export default function RootLayout({
