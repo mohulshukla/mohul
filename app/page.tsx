@@ -72,22 +72,10 @@ export default function Home() {
               About Me
             </h3>
             <p className="text-[var(--muted)] leading-relaxed">
-              I'm a student at UC Berkeley studying Electrical Engineering and Computer Sciences (EECS). 
-              I'm passionate about technology, innovation, and building solutions that make a difference. 
-              When I'm not coding or studying, you can find me exploring new technologies and working on 
-              interesting projects.
+              Building and breaking things
             </p>
           </div>
 
-          <div className="bg-[var(--card-bg)] rounded-lg p-8 border border-[var(--border)]">
-            <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
-              What I'm Working On
-            </h3>
-            <p className="text-[var(--muted)] leading-relaxed">
-              Currently focused on my studies and personal projects. I'm always looking for new opportunities 
-              to learn and grow. Feel free to reach out if you'd like to collaborate on something interesting!
-            </p>
-          </div>
         </section>
       </main>
     </div>
