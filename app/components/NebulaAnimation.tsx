@@ -16,11 +16,15 @@ interface Particle {
 
 export default function NebulaAnimation() {
   const [particles, setParticles] = useState<Particle[]>([]);
-  const [isActive, setIsActive] = useState(false);
+  const [isActive, setIsActive] = useState(true);
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isActive) return;
-
     // Create initial particles
     const initialParticles: Particle[] = Array.from({ length: 50 }, (_, i) => {
       const type = Math.random() < 0.6 ? 'dust' : Math.random() < 0.8 ? 'gas' : 'star';
@@ -86,17 +90,30 @@ export default function NebulaAnimation() {
   }, [isActive]);
 
   const toggleAnimation = () => {
-    setIsActive(!isActive);
+    setIsActive((prev) => !prev);
   };
+
+  if (!hasMounted) return null;
 
   return (
     <>
-      {/* Toggle Button */}
+      {/* Star Toggle Button */}
       <button
         onClick={toggleAnimation}
-        className="fixed top-4 right-4 z-50 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-4 py-2 rounded-lg shadow-lg transition-all duration-300 backdrop-blur-sm"
+        aria-label={isActive ? 'Hide Nebula' : 'Show Nebula'}
+        className="fixed top-6 right-6 z-[100] bg-transparent hover:scale-110 transition-transform p-2 rounded-full focus:outline-none shadow-lg border-2 border-white"
+        style={{ pointerEvents: 'auto' }}
       >
-        {isActive ? '✨ Hide Nebula' : '✨ Show Nebula'}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill={isActive ? '#ffd700' : '#a0a0a0'}
+          stroke="none"
+        >
+          <path d="M12 2.5l2.92 6.26 6.88.6c.41.04.58.54.25.81l-5.24 4.5 1.56 6.73c.09.4-.34.72-.7.52L12 18.27l-5.67 3.15c-.36.2-.79-.12-.7-.52l1.56-6.73-5.24-4.5a.5.5 0 01.25-.81l6.88-.6L12 2.5z"/>
+        </svg>
       </button>
 
       {/* Nebula Particles */}
@@ -188,7 +205,6 @@ export default function NebulaAnimation() {
           ))}
         </div>
       )}
-
       {/* CSS for twinkling animation */}
       <style jsx>{`
         @keyframes twinkle {
