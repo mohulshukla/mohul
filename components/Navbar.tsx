@@ -11,9 +11,8 @@ type NavbarProps = {
 
 export default function Navbar({ backgroundColor }: NavbarProps) {
   const pathname = usePathname();
-  // Hide Navbar on /locked and its subroutes, unless a backgroundColor is explicitly provided (for locked layout)
-  if (!backgroundColor && pathname.startsWith('/locked')) return null;
 
+  // Move all hooks above any return
   const [isDark, setIsDark] = useState(true);
   const [nebulaActive, setNebulaActive] = useState(true);
   const [collapsed, setCollapsed] = useState(false);
@@ -42,6 +41,9 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Hide Navbar on /locked and its subroutes, unless a backgroundColor is explicitly provided (for locked layout)
+  if (!backgroundColor && pathname.startsWith('/locked')) return null;
 
   const toggleTheme = () => {
     setIsDark(!isDark);
