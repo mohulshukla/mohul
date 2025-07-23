@@ -5,12 +5,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import NebulaAnimation from './NebulaAnimation';
 
-export default function Navbar() {
+type NavbarProps = {
+  backgroundColor?: string;
+};
+
+export default function Navbar({ backgroundColor }: NavbarProps) {
+  const pathname = usePathname();
+  // Hide Navbar on /locked and its subroutes, unless a backgroundColor is explicitly provided (for locked layout)
+  if (!backgroundColor && pathname.startsWith('/locked')) return null;
+
   const [isDark, setIsDark] = useState(true);
   const [nebulaActive, setNebulaActive] = useState(true);
   const [collapsed, setCollapsed] = useState(false);
   const lastScrollY = useRef(0);
-  const pathname = usePathname();
 
   useEffect(() => {
     // Apply theme to document
@@ -53,7 +60,10 @@ export default function Navbar() {
   return (
     <>
       <NebulaAnimation isActive={nebulaActive} />
-      <header className="bg-transparent sticky top-0 z-50">
+      <header
+        className="sticky top-0 z-50"
+        style={{ backgroundColor: backgroundColor || 'transparent' }}
+      >
         <div className="max-w-4xl mx-auto px-0 py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
@@ -102,6 +112,29 @@ export default function Navbar() {
                   )}
                 </Link>
               </nav>
+              {/* Lock Icon Button */}
+              <Link
+                href="/locked"
+                aria-label={isActive('/locked') ? 'Unlocked' : 'Locked'}
+                className="p-2 rounded-lg hover:bg-[var(--card-bg)] transition-colors duration-200 flex items-center justify-center"
+                style={{ marginRight: '0.25rem' }}
+              >
+                {isActive('/locked') ? (
+                  // Unlocked icon (open lock, handle rotated away)
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2"/>
+                    {/* Open handle: arc open on the right */}
+                    <path d="M17 11V7a5 5 0 0 0-10 0"/>
+                  </svg>
+                ) : (
+                  // Locked icon (simple closed lock)
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    <line x1="12" y1="17" x2="12" y2="15"/>
+                  </svg>
+                )}
+              </Link>
               {/* Nebula Toggle Button */}
               <button
                 onClick={toggleNebula}
