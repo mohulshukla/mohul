@@ -14,9 +14,12 @@ interface Particle {
   type: 'dust' | 'gas' | 'star';
 }
 
-export default function NebulaAnimation() {
+interface NebulaAnimationProps {
+  isActive: boolean;
+}
+
+export default function NebulaAnimation({ isActive }: NebulaAnimationProps) {
   const [particles, setParticles] = useState<Particle[]>([]);
-  const [isActive, setIsActive] = useState(true);
   const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
@@ -89,39 +92,15 @@ export default function NebulaAnimation() {
     return () => clearInterval(interval);
   }, [isActive]);
 
-  const toggleAnimation = () => {
-    setIsActive((prev) => !prev);
-  };
-
   if (!hasMounted) return null;
 
   return (
     <>
-      {/* Star Toggle Button */}
-      <button
-        onClick={toggleAnimation}
-        aria-label={isActive ? 'Hide Nebula' : 'Show Nebula'}
-        className="fixed top-6 right-6 z-[100] bg-transparent hover:scale-110 transition-transform p-2 rounded-full focus:outline-none shadow-lg border-2 border-white"
-        style={{ pointerEvents: 'auto' }}
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill={isActive ? '#ffd700' : '#a0a0a0'}
-          stroke="none"
-        >
-          <path d="M12 2.5l2.92 6.26 6.88.6c.41.04.58.54.25.81l-5.24 4.5 1.56 6.73c.09.4-.34.72-.7.52L12 18.27l-5.67 3.15c-.36.2-.79-.12-.7-.52l1.56-6.73-5.24-4.5a.5.5 0 01.25-.81l6.88-.6L12 2.5z"/>
-        </svg>
-      </button>
-
       {/* Nebula Particles */}
       {isActive && (
         <div className="fixed inset-0 pointer-events-none z-40">
           {/* Background nebula glow */}
           <div className="absolute inset-0 bg-gradient-radial from-purple-900/20 via-transparent to-transparent" />
-          
           {particles.map(particle => (
             <div
               key={particle.id}
