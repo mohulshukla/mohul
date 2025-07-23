@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import NebulaAnimation from './NebulaAnimation';
@@ -8,6 +8,8 @@ import NebulaAnimation from './NebulaAnimation';
 export default function Navbar() {
   const [isDark, setIsDark] = useState(true);
   const [nebulaActive, setNebulaActive] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
+  const lastScrollY = useRef(0);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -19,6 +21,20 @@ export default function Navbar() {
     document.documentElement.style.setProperty('--muted', isDark ? '#a0a0a0' : '#6b7280');
     document.documentElement.style.setProperty('--accent', '#3b82f6');
   }, [isDark]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY.current && currentY > 40) {
+        setCollapsed(true);
+      } else {
+        setCollapsed(false);
+      }
+      lastScrollY.current = currentY;
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const toggleTheme = () => {
     setIsDark(!isDark);
@@ -37,15 +53,20 @@ export default function Navbar() {
   return (
     <>
       <NebulaAnimation isActive={nebulaActive} />
-      <header className="border-b border-[var(--border)] bg-[var(--background)] sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-6 py-4">
+      <header className="bg-transparent sticky top-0 z-50">
+        <div className="max-w-4xl mx-auto px-0 py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center space-x-3">
-              <h1 className="text-xl font-bold text-[var(--foreground)]">Mohul Shukla</h1>
+            <div className="flex items-center space-x-3" style={{ marginLeft: '-8rem' }}>
+              <h1 className="text-xl font-bold text-[var(--foreground)]">Mohul Shukla | </h1>
             </div>
-            {/* Navigation and Theme Toggle */}
-            <div className="flex items-center space-x-6">
+            {/* Collapsible nav/toggles */}
+            <div
+              id="navbar-tabs"
+              className={`flex items-center space-x-6 transition-all duration-500 ${collapsed ? 'opacity-0 -translate-y-8 pointer-events-none' : 'opacity-100 translate-y-0'}`}
+              style={{ willChange: 'opacity, transform' }}
+            >
+              {/* Navigation and Theme Toggle */}
               <nav className="hidden md:flex items-center space-x-8">
                 <Link 
                   href="/" 
