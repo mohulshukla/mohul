@@ -59,8 +59,8 @@ export default function LockedPage() {
           </form>
         ) : (
           <div>
-            <h2 className="text-2xl font-bold mb-4 text-white">🔓 Welcome to the Locked Page</h2>
-            <p className="text-zinc-300">You have accessed a special area.</p>
+            <h2 className="text-2xl font-bold mb-4 text-white">🔓 Mohul Mode</h2>
+            <p className="text-zinc-300">You will not falter</p>
           </div>
         )}
       </main>

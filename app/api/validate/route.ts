@@ -6,7 +6,7 @@ export async function POST(request: Request) {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-  if (passcode.trim() === 'Passw0rd') {
+  if (passcode.trim() === 'MohulMode') {
     return new Response(JSON.stringify({ valid: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
