@@ -7,8 +7,9 @@ import remarkRehype from 'remark-rehype';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeStringify from 'rehype-stringify';
 
-export default async function ThoughtArticle({ params }: { params: { slug: string } }) {
-  const filePath = path.join(process.cwd(), 'content/thoughts', `${params.slug}.md`);
+export default async function ThoughtArticle({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const filePath = path.join(process.cwd(), 'content/thoughts', `${slug}.md`);
   let fileContent;
   try {
     fileContent = await fs.readFile(filePath, 'utf8');
