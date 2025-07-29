@@ -38,3 +38,4 @@ export default async function ThoughtArticle({ params }: { params: Promise<{ slu
     </div>
   );
 }
+// Yes
