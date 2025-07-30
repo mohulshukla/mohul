@@ -16,6 +16,7 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
   const [isDark, setIsDark] = useState(true);
   const [nebulaActive, setNebulaActive] = useState(true);
   const [collapsed, setCollapsed] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -31,11 +32,17 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      const isTop = currentY <= 10;
+
+      setIsAtTop(isTop);
+
+      // Only show navbar when at top, hide when scrolling down
       if (currentY > lastScrollY.current && currentY > 40) {
         setCollapsed(true);
-      } else {
+      } else if (isTop) {
         setCollapsed(false);
       }
+
       lastScrollY.current = currentY;
     };
     window.addEventListener('scroll', handleScroll);
@@ -68,45 +75,45 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
       >
         <div className="max-w-4xl mx-auto px-0 py-4">
           <div className="flex items-center justify-between">
-            {/* Logo */}
+            {/* Logo - Always visible and clickable */}
             <div className="flex items-center space-x-3" style={{ marginLeft: '-8rem' }}>
-              <h1 className="text-xl font-bold text-[var(--foreground)]">Mohul Shukla | </h1>
+              <Link href="/thoughts" className="hover:opacity-80 transition-opacity duration-200">
+                <h1 className="text-xl font-bold text-[var(--foreground)] cursor-pointer">Mohul Shukla | </h1>
+              </Link>
             </div>
-            {/* Collapsible nav/toggles */}
+            {/* Collapsible nav/toggles - Only visible when at top */}
             <div
               id="navbar-tabs"
-              className={`flex items-center space-x-6 transition-all duration-500 ${collapsed ? 'opacity-0 -translate-y-8 pointer-events-none' : 'opacity-100 translate-y-0'}`}
+              className={`flex items-center space-x-6 transition-all duration-500 ${collapsed || !isAtTop ? 'opacity-0 -translate-y-8 pointer-events-none' : 'opacity-100 translate-y-0'
+                }`}
               style={{ willChange: 'opacity, transform' }}
             >
               {/* Navigation and Theme Toggle */}
               <nav className="hidden md:flex items-center space-x-8">
-                <Link 
-                  href="/" 
-                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${
-                    isActive('/') ? 'text-[var(--foreground)]' : ''
-                  }`}
+                <Link
+                  href="/"
+                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${isActive('/') ? 'text-[var(--foreground)]' : ''
+                    }`}
                 >
                   About
                   {isActive('/') && (
                     <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--accent)] rounded-full transition-all duration-200"></div>
                   )}
                 </Link>
-                <Link 
-                  href="/thoughts" 
-                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${
-                    isActive('/thoughts') ? 'text-[var(--foreground)]' : ''
-                  }`}
+                <Link
+                  href="/thoughts"
+                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${isActive('/thoughts') ? 'text-[var(--foreground)]' : ''
+                    }`}
                 >
                   Thoughts
                   {isActive('/thoughts') && (
                     <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--accent)] rounded-full transition-all duration-200"></div>
                   )}
                 </Link>
-                <Link 
-                  href="/lab" 
-                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${
-                    isActive('/lab') ? 'text-[var(--foreground)]' : ''
-                  }`}
+                <Link
+                  href="/lab"
+                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${isActive('/lab') ? 'text-[var(--foreground)]' : ''
+                    }`}
                 >
                   Lab
                   {isActive('/lab') && (
@@ -124,16 +131,16 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
                 {isActive('/locked') ? (
                   // Unlocked icon (open lock, handle rotated away)
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="11" width="18" height="10" rx="2"/>
+                    <rect x="3" y="11" width="18" height="10" rx="2" />
                     {/* Open handle: arc open on the right */}
-                    <path d="M17 11V7a5 5 0 0 0-10 0"/>
+                    <path d="M17 11V7a5 5 0 0 0-10 0" />
                   </svg>
                 ) : (
                   // Locked icon (simple closed lock)
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="11" width="18" height="10" rx="2"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    <line x1="12" y1="17" x2="12" y2="15"/>
+                    <rect x="3" y="11" width="18" height="10" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    <line x1="12" y1="17" x2="12" y2="15" />
                   </svg>
                 )}
               </Link>
