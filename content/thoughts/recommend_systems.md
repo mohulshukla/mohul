@@ -29,4 +29,4 @@ Looking back on the testing I did after developing my MVP, I realized that users
 I’m still continuing to add features and improve the application experience overall. For example, now in the settings page you can see what your feed is made up of. I've been seeing a lot of Indian beta content on mine recently.
 
 ## Looking back
-Editing this post on the 31st of July 2025. Lots that can be improved on and in reality aI just needed to ship faster. Incoming.
+Editing this post on the 31st of July 2025. Lots that can be improved on and in reality I just needed to ship faster. Incoming.
