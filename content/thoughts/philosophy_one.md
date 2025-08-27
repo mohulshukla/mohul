@@ -16,13 +16,13 @@ I came to know of this type of thinking while reading Godel, Escher, Bach. A con
 
 This is nothing revolutionary. We draw on our past experiences because that is all we have. If we are to be modelled as partially observable markov decision processes (another RL reference), then all we can refer to our is our past episodes/memory. 
 
-
 Our loops are strange because they are recursive in a way machines are not: we reference the past not only as data but as meaning, and that meaning reshapes the self that will reference it next time.
 
 In this way, referential thinking is not just a cognitive process—it’s a self-writing story. Each loop draws from all previous loops, creating a pattern that is recognizably ours. We are both the author and the audience, reading the story of ourselves as we write it, again and again, each return making the original richer.
 
 
 All this being said, I want to create. 
+
 
 I feel such a creative force in me. I am convinced there will be a time when I will create something good every day, on a regular basis. I am doing my very best to put in every effort because I am longing so much to make beautiful things. But beautiful things mean painstaking work, disappointment, and perseverance. 
 
