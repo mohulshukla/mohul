@@ -78,7 +78,7 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
             {/* Logo - Always visible and clickable */}
             <div className="flex items-center space-x-3" style={{ marginLeft: '-8rem' }}>
               <Link href="/thoughts" className="hover:opacity-80 transition-opacity duration-200">
-                <h1 className="text-xl font-bold text-[var(--foreground)] cursor-pointer">Mohul Shukla | </h1>
+                <h1 className="text-xl font-bold text-[var(--foreground)] cursor-pointer">Main | </h1>
               </Link>
             </div>
             {/* Collapsible nav/toggles - Only visible when at top */}

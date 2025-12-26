@@ -10,10 +10,10 @@ export default function Home() {
         {/* Welcome Section */}
         <section className="mb-12">
           <h2 className="text-4xl font-bold text-[var(--foreground)] mb-4">
-            Welcome to My Space
+            Mohul Shukla
           </h2>
           <p className="text-lg text-[var(--muted)] mb-6 max-w-2xl">
-            I'm Mohul Shukla, an EECS student at UC Berkeley. Currently interning at <a href="https://network.app"  rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors">Network.app</a> as a software engineer.
+            EECS @UC Berkeley.
           </p>
           
           {/* Social Links */}
@@ -69,10 +69,11 @@ export default function Home() {
         <section className="space-y-8">
           <div className="bg-[var(--card-bg)] rounded-lg p-8 border border-[var(--border)]">
             <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
-              About Me
+              Projects
             </h3>
             <p className="text-[var(--muted)] leading-relaxed">
-              Building and breaking things
+
+              Uberk Eats <Link href="https://uberkeats.com" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors">(uberkeats.com)</Link>
             </p>
           </div>
 
