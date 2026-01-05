@@ -101,7 +101,7 @@ export default function Home() {
           </h3>
           <div className="space-y-4 text-[var(--foreground)] opacity-90">
             <div>
-              <span className="font-semibold">CoCo:</span> Hand gesture-controlled whiteboard w/ AI enhancements. Invited by Google Deepmind to present
+              <span className="font-semibold">CoCo:</span> Gesture-controlled whiteboard w/ AI enhancements. Won hack princeton and selected by google deepmind (top 3 of 10,000+ Gemini-based projects in 2025) to demo to hackers at MLH AI roadshow nyc
             </div>
             <div>
               <span className="font-semibold">Hail Mary:</span> Training models to predict NBA statlines and betting with them.
