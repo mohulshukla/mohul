@@ -14,7 +14,7 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
 
   // Move all hooks above any return
   const [isDark, setIsDark] = useState(true);
-  const [nebulaActive, setNebulaActive] = useState(true);
+  const [nebulaActive, setNebulaActive] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const lastScrollY = useRef(0);
@@ -49,8 +49,6 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Hide Navbar on /locked and its subroutes, unless a backgroundColor is explicitly provided (for locked layout)
-  if (!backgroundColor && pathname.startsWith('/locked')) return null;
 
   const toggleTheme = () => {
     setIsDark(!isDark);
@@ -78,7 +76,7 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
             {/* Logo - Always visible and clickable */}
             <div className="flex items-center space-x-3" style={{ marginLeft: '-8rem' }}>
               <Link href="/thoughts" className="hover:opacity-80 transition-opacity duration-200">
-                <h1 className="text-xl font-bold text-[var(--foreground)] cursor-pointer">Main | </h1>
+                <h1 className="text-xl font-bold text-[var(--foreground)] cursor-pointer">  </h1>
               </Link>
             </div>
             {/* Collapsible nav/toggles - Only visible when at top */}
@@ -110,57 +108,7 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
                     <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--accent)] rounded-full transition-all duration-200"></div>
                   )}
                 </Link>
-                <Link
-                  href="/lab"
-                  className={`relative text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 ${isActive('/lab') ? 'text-[var(--foreground)]' : ''
-                    }`}
-                >
-                  Lab
-                  {isActive('/lab') && (
-                    <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--accent)] rounded-full transition-all duration-200"></div>
-                  )}
-                </Link>
               </nav>
-              {/* Lock Icon Button */}
-              <Link
-                href="/locked"
-                aria-label={isActive('/locked') ? 'Unlocked' : 'Locked'}
-                className="p-2 rounded-lg hover:bg-[var(--card-bg)] transition-colors duration-200 flex items-center justify-center"
-                style={{ marginRight: '0.25rem' }}
-              >
-                {isActive('/locked') ? (
-                  // Unlocked icon (open lock, handle rotated away)
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="11" width="18" height="10" rx="2" />
-                    {/* Open handle: arc open on the right */}
-                    <path d="M17 11V7a5 5 0 0 0-10 0" />
-                  </svg>
-                ) : (
-                  // Locked icon (simple closed lock)
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="11" width="18" height="10" rx="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                    <line x1="12" y1="17" x2="12" y2="15" />
-                  </svg>
-                )}
-              </Link>
-              {/* Nebula Toggle Button */}
-              <button
-                onClick={toggleNebula}
-                aria-label={nebulaActive ? 'Hide Nebula' : 'Show Nebula'}
-                className="p-2 rounded-lg hover:bg-[var(--card-bg)] transition-colors duration-200 flex items-center justify-center"
-                style={{ marginRight: '0.25rem' }}
-              >
-                {/* Symmetric Star SVG */}
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill={nebulaActive ? '#ffd700' : '#a0a0a0'}
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-                </svg>
-              </button>
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
