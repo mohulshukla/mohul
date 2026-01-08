@@ -68,7 +68,7 @@ export default function Home() {
         {/* About Section */}
         <section className="mb-16">
           <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6 opacity-90">
-            I like to make things and solve hard problems. Currently working on continuous multimodal data ingestion and personalization at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. Also building and scaling <a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Uberk Eats</a>, a way to get any campus eatery for 6 bucks (7k users).
+            I like to make things and solve hard problems. Currently working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. Also building and scaling <a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Uberk Eats</a>, a way to get any campus eatery for just 6 dollars (7k+ users).
           </p>
         </section>
 
@@ -83,7 +83,7 @@ export default function Home() {
                Uberk Eats <span className="font-normal text-[var(--muted)]">| Co-founder</span>
               </h4>
               <ul className="space-y-3 text-[var(--foreground)] opacity-90">
-                <li><a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">uberkeats.com</a></li>
+                <li>Making meal plans more efficient at <a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">uberkeats.com</a></li>
               </ul>
             </div>
             <div>
@@ -101,16 +101,16 @@ export default function Home() {
           </h3>
           <div className="space-y-4 text-[var(--foreground)] opacity-90">
             <div>
-              <span className="font-semibold">CoCo:</span> Gesture-controlled whiteboard w/ AI enhancements. Won hack princeton and selected by google deepmind (top 3 of 10,000+ Gemini-based projects in 2025) to demo to hackers at MLH AI roadshow nyc
+              <span className="font-semibold"><a href="https://www.youtube.com/watch?v=_LEueqT13xs" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">CoCo:</a></span> Gesture-controlled whiteboard w/ AI enhancements. Won hack princeton and selected by google deepmind (top 3 of 10,000+ Gemini-based projects in 2025) to demo to hackers at MLH AI roadshow nyc
             </div>
             <div>
-              <span className="font-semibold">Hail Mary:</span> Training models to predict NBA statlines and betting with them.
+              <span className="font-semibold">Hail Mary:</span> Training models to predict NBA statlines and betting with them
             </div>
             <div>
               <span className="font-semibold">Grove:</span> Built the Tiktok recommendation algorithm with custom control features to curate brainrot
             </div>
             <div>
-              <span className="font-semibold">Many more:</span> finish updating
+              <span className="font-semibold">Many more:</span> <a href="https://github.com/mohulshukla" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Github</a>
             </div>
           </div>
         </section>
@@ -148,17 +148,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Gratitude Section */}
-        <section className="mb-16">
-          <h3 className="text-2xl font-bold text-[var(--foreground)] mb-6">
-            REFLECTION
-          </h3>
-          <div className="space-y-4 text-[var(--foreground)] opacity-90 leading-relaxed">
-            <p>
-              Coming soon
-            </p>
-          </div>
-        </section>
       </main>
     </div>
   );
