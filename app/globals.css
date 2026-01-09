@@ -29,7 +29,7 @@ body {
   padding: 0;
 }
 
-header[role="banner"], header.sticky, header {
+header[role="banner"], header.sticky, nav {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -52,4 +52,65 @@ header[role="banner"], header.sticky, header {
 /* Smooth transitions */
 * {
   transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Article prose styling */
+.prose {
+  line-height: 1.75;
+}
+
+.prose h2 {
+  margin-top: 2em;
+  margin-bottom: 1em;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.prose h3 {
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.prose p {
+  margin-bottom: 1.25em;
+}
+
+.prose ul, .prose ol {
+  margin-bottom: 1.25em;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+.prose pre {
+  padding: 1em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+  margin-bottom: 1.25em;
+  background-color: rgba(160, 160, 160, 0.1) !important;
+}
+
+.prose code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.prose pre code {
+  background: none !important;
+  padding: 0 !important;
+}
+
+.prose a {
+  transition: all 0.2s ease;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  margin-left: 0;
+  font-style: italic;
 }
