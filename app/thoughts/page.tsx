@@ -23,7 +23,7 @@ export default function Thoughts() {
             Thoughts
           </h1>
           <p className="text-lg text-[var(--muted)]">
-            in the works
+            longer writings mixed with shorter rambles
           </p>
         </div>
 

@@ -62,3 +62,66 @@ I feel such a creative force in me. I am convinced there will be a time when I w
 Hence, create. Here's the idea
 * Grove 2.0 but for referential thinking
 * Combine it with Cluely, an agent that can see most things you do and has an easy data ingestion pipeline (think AI interviewer). 
+
+
+
+
+
+## why
+If you're a freshman at berkeley you live on the dorms. Great. Included within your housing package is something called the meal plan, which gives you access to a certain number of meal swipes to eat on campus dining halls and eateries. Importantly, these swieps reset at the end of each week regardless of how many you've currently used. Some freshmen get the standard plan with 14 meal swipes per week, while some choose to use the 'unlimited' where they get to use one every 30 minutes. Interesting.
+
+You can see where this is going, there must be so many freshmen who don't use all their meal swipes in a give week? If only there existed a way to for them to make better use of it. 
+
+As a sophomore who still goes to class I was on campus a lot but didn't have the meal plan. The problem is that for non meal-plan holders like myself any meal costs $17 to purchase with cash. To me, that was crazy. In the first two weeks alone I'd splurged this amount at least 
+
+But when I met Caden Li (a freshman with the unlimited meal plan) through my club at Launchpad we decided this would never happen again.
+
+
+## building
+kept thinking about edge cases. fade them
+systems approach is much better, just gotta think what is doing what
+for us it was simple: map out three sets of people: hungry (people ordering), providers (onboarded freshman), admins (us).
+
+simple model and stick to what ai knows best -> keep the ui similar to what the users are already accustomed to. 
+people use their phones and check it often -> use text messages to notify
+
+that's it! it sounds super simple in hindsight, but as we scaled there was a lot more to dev out. 
+
+lesson: most things you can't predict in advance. just build whaterver u have in mind, ship it, and tell peopkle to try it.
+
+
+## scaling and troubles
+
+i thought the hardest part was onboarding freshmen and that demand would never grow. we were wrong.
+why would the freshmen ever be hesitant if we just gave them a way to put money into their pockets?
+
+anyways, we launch on the first day with an instagram and tell our clubs about it. get around 5 orders. okay not bad.
+
+second day tell more people about it and open for the general public, get 4 orders. wtf. somethign was wrong
+
+got ddosed on the second day of the job, made the side loading speed go from 0.4 s -> 4.5 seconds. good job king
+
+fixed the security vulnerabilities, but no avail. 7 orders the next day. the following week we averged 8 orders per day.
+
+it's okay, we built up hype throughout thanksgiving
+
+
+## marketing and lessons
+
+first week back, we hit our first 40 orders in a day. how tf did we do it?
+
+insane reddit and yikyak posts, and who knows how much word of mouth was needed. this is the only way to do it.
+
+you start seeing trends in what people prefer. 
+
+data is king
+
+
+## getting shut down and end game
+
+presented in Khalil Fuller's class. 
+
+
+
+## my thoughts
+
