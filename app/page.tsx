@@ -68,7 +68,7 @@ export default function Home() {
         {/* About Section */}
         <section className="mb-16">
           <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6 opacity-90">
-            I like to make things and solve hard problems. Currently working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. Also building and scaling <a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Uberk Eats</a>, a way to get any campus eatery for just 6 dollars (7k+ users).
+            I like to make things and solve hard problems. Currently working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. Also just exited (thanks to Berkeley Dining) my project <a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">UBerk Eats</a>, which is a way to get any campus eatery for just 6 dollars.
           </p>
         </section>
 
@@ -80,10 +80,12 @@ export default function Home() {
           <div className="space-y-6">
             <div>
               <h4 className="text-lg font-semibold text-[var(--foreground)] mb-3">
-               Uberk Eats <span className="font-normal text-[var(--muted)]">| Co-founder</span>
+               UBerk Eats <span className="font-normal text-[var(--muted)]">| Co-founder</span>
               </h4>
               <ul className="space-y-3 text-[var(--foreground)] opacity-90">
                 <li>Making meal plans more efficient at <a href="https://uberkeats.com" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">uberkeats.com</a></li>
+                <li>400,000 views (Berkeley only), $2000 payed out, $4000 saved, 20% day over day growth</li>
+                <li>Shut down after 15 days of operation by Berkeley Dining</li>
               </ul>
             </div>
             <div>
