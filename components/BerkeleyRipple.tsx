@@ -1,6 +1,6 @@
 'use client';
 
-import { useRipple, type RippleTheme } from './RippleProvider';
+import { useRippleTrigger, type RippleTheme } from './RippleProvider';
 
 // Berkeley Blue background with California Gold text.
 const BERKELEY: RippleTheme = {
@@ -11,15 +11,14 @@ const BERKELEY: RippleTheme = {
 };
 
 export default function BerkeleyRipple() {
-  const { activate, deactivate } = useRipple();
+  const trigger = useRippleTrigger(BERKELEY);
 
   return (
     <a
       href="https://www.instagram.com/p/DT3lD5mkx_6/"
       target="_blank"
       rel="noopener noreferrer"
-      onMouseEnter={(e) => activate(BERKELEY, e.clientX, e.clientY)}
-      onMouseLeave={deactivate}
+      {...trigger}
       className="font-medium underline text-[var(--foreground)] transition-colors"
     >
       UBerk Eats

@@ -35,6 +35,55 @@ export function useRipple(): RippleContextValue {
   return ctx;
 }
 
+/**
+ * Hover-intent wrapper around the ripple. The flood only fires once the cursor
+ * has dwelled on the target for `dwellMs`, so a cursor sweeping across the page
+ * never triggers it. Leaving before the dwell elapses cancels it with no flicker.
+ * The origin tracks the cursor's latest position, so it ripples from where the
+ * pointer actually settled.
+ */
+export function useRippleTrigger(theme: RippleTheme, dwellMs = 250) {
+  const { activate, deactivate } = useRipple();
+  const timerRef = useRef<number | null>(null);
+  const coordsRef = useRef({ x: 0, y: 0 });
+  const activeRef = useRef(false);
+
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearTimer, [clearTimer]);
+
+  const onMouseEnter = useCallback(
+    (e: React.MouseEvent) => {
+      coordsRef.current = { x: e.clientX, y: e.clientY };
+      clearTimer();
+      timerRef.current = window.setTimeout(() => {
+        activeRef.current = true;
+        activate(theme, coordsRef.current.x, coordsRef.current.y);
+      }, dwellMs);
+    },
+    [activate, clearTimer, dwellMs, theme],
+  );
+
+  const onMouseMove = useCallback((e: React.MouseEvent) => {
+    coordsRef.current = { x: e.clientX, y: e.clientY };
+  }, []);
+
+  const onMouseLeave = useCallback(() => {
+    clearTimer();
+    if (activeRef.current) {
+      activeRef.current = false;
+      deactivate();
+    }
+  }, [clearTimer, deactivate]);
+
+  return { onMouseEnter, onMouseMove, onMouseLeave };
+}
+
 /** Distance from (x, y) to the farthest viewport corner. */
 function radiusToFarthestCorner(x: number, y: number): number {
   const dx = Math.max(x, window.innerWidth - x);

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRipple, type RippleTheme } from './RippleProvider';
+import { useRippleTrigger, type RippleTheme } from './RippleProvider';
 
 // Robinhood's neon chartreuse; text flips to black on top of it.
 const ROBINHOOD: RippleTheme = {
@@ -11,15 +11,14 @@ const ROBINHOOD: RippleTheme = {
 };
 
 export default function RobinhoodRipple() {
-  const { activate, deactivate } = useRipple();
+  const trigger = useRippleTrigger(ROBINHOOD);
 
   return (
     <a
       href="https://robinhood.com"
       target="_blank"
       rel="noopener noreferrer"
-      onMouseEnter={(e) => activate(ROBINHOOD, e.clientX, e.clientY)}
-      onMouseLeave={deactivate}
+      {...trigger}
       className="font-medium underline text-[var(--foreground)] transition-colors"
     >
       Robinhood
