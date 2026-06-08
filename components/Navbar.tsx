@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import NebulaAnimation from './NebulaAnimation';
 
 type NavbarProps = {
   backgroundColor?: string;
@@ -14,7 +13,6 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
 
   // Move all hooks above any return
   const [isDark, setIsDark] = useState(true);
-  const [nebulaActive, setNebulaActive] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const lastScrollY = useRef(0);
@@ -54,10 +52,6 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
     setIsDark(!isDark);
   };
 
-  const toggleNebula = () => {
-    setNebulaActive((prev) => !prev);
-  };
-
   const isActive = (path: string) => {
     if (path === '/' && pathname === '/') return true;
     if (path !== '/' && pathname.startsWith(path)) return true;
@@ -66,7 +60,6 @@ export default function Navbar({ backgroundColor }: NavbarProps) {
 
   return (
     <>
-      <NebulaAnimation isActive={nebulaActive} />
       <header
         className="sticky top-0 z-50"
         style={{ backgroundColor: backgroundColor || 'transparent' }}

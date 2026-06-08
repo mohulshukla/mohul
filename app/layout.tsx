@@ -24,9 +24,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
-  // Hide Navbar on /locked, /thoughts, and its subroutes
-  const showNavbar = !pathname.startsWith('/locked') && !pathname.startsWith('/thoughts');
   return (
     <html lang="en">
       <body
