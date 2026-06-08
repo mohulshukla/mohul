@@ -68,7 +68,12 @@ export default function Home() {
         {/* About Section */}
         <section className="mb-16">
           <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6 opacity-90">
-            I like to make things and solve hard problems. Currently working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. Also just exited (thanks to Berkeley Dining) my project <a href="https://www.instagram.com/p/DT3lD5mkx_6/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">UBerk Eats</a>, which is a way to get any campus eatery for just 6 dollars.
+            I like to make things and solve hard problems. 
+            I'm currenty working at Robinhood as a software engineer intern, 
+            integrating AI to automate finance & strategy workflows. 
+            On the side, I'm working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. 
+            {/* new line here  */}
+            Previously, I built a marketplace called UBerk Eats for students to sell extra meal swipes at a discounted rate (shut down in 15 days).  <a href="https://www.instagram.com/p/DT3lD5mkx_6/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">UBerk Eats</a>.
           </p>
         </section>
 
