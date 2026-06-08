@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import RobinhoodRipple from '../components/RobinhoodRipple';
+import BerkeleyRipple from '../components/BerkeleyRipple';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="relative z-10 min-h-screen">
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-6 py-8">
         {/* Welcome Section */}
@@ -68,12 +70,14 @@ export default function Home() {
         {/* About Section */}
         <section className="mb-16">
           <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6 opacity-90">
-            I like to make things and solve hard problems. 
-            I'm currenty working at Robinhood as a software engineer intern, 
-            integrating AI to automate finance & strategy workflows. 
-            On the side, I'm working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>. 
-            {/* new line here  */}
-            Previously, I built a marketplace called UBerk Eats for students to sell extra meal swipes at a discounted rate (shut down in 15 days).  <a href="https://www.instagram.com/p/DT3lD5mkx_6/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">UBerk Eats</a>.
+            I like to make things and solve hard problems.
+            I'm currenty working at <RobinhoodRipple /> as a software engineer intern,
+            integrating AI to automate finance & strategy workflows.
+            On the side, I'm working on building world models and proactive AI at <a href="https://www.callaunchpad.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors font-medium underline">Launchpad</a>.
+          </p>
+          {/* new line here — start a fresh paragraph before "Previously" */}
+          <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6 opacity-90">
+            Previously, I built a marketplace called <BerkeleyRipple /> for students to sell extra meal swipes at a discounted rate (shut down in 15 days).
           </p>
         </section>
 

@@ -54,6 +54,12 @@ header[role="banner"], header.sticky, nav {
   transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
+/* The flood ripples outward, but the text recolors instantly so it reads
+   against the new background from the very first frame. */
+.ripple-active * {
+  transition: color 0s, border-color 0s;
+}
+
 /* Article prose styling */
 .prose {
   line-height: 1.75;
