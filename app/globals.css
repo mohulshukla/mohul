@@ -1,12 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #1a1a1a;
-  --foreground: #ffffff;
-  --card-bg: #2a2a2a;
-  --border: #404040;
-  --muted: #a0a0a0;
-  --accent: #3b82f6;
+  --background: #faf9f6;
+  --foreground: #1a2532;
+  --card-bg: #f1efe8;
+  --border: #e6e2d8;
+  --muted: #64707e;
+  --accent: #003262;
+  --gold: #c69214;
+}
+
+/* Dark mode: ink-navy paper, California gold accent. Toggled with "d". */
+.dark {
+  --background: #131a22;
+  --foreground: #e8e6df;
+  --card-bg: #1b232e;
+  --border: #2a3340;
+  --muted: #8d97a5;
+  --accent: #fdb515;
+  --gold: #fdb515;
 }
 
 @theme inline {
@@ -16,48 +28,113 @@
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  /* shadcn-style aliases used by the ported mosaic-engine components. */
+  --color-card: var(--card-bg);
+  --color-popover: var(--card-bg);
+  --color-muted-foreground: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+  line-height: 1.7;
   margin: 0;
   padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-header[role="banner"], header.sticky, nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  will-change: transform;
-  backface-visibility: hidden;
+/* Default border color (matches every explicit border-[var(--border)] on the
+   site) so the ported mosaic components' bare `border` utility looks right. */
+*,
+::before,
+::after {
+  border-color: var(--border);
 }
 
-::-webkit-scrollbar {
-  display: none;
+::selection {
+  background: rgba(253, 181, 21, 0.35);
 }
 
-/* Text truncation utility */
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Inline links: quiet underline that commits to Berkeley blue on hover. */
+.link {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Social handle: hidden until its icon is hovered, then unfurls to the side. */
+.social-handle {
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  margin-left: 0;
+  opacity: 0;
+  transition: grid-template-columns 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease, margin-left 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-handle > span {
+  min-width: 0;
   overflow: hidden;
+  white-space: nowrap;
 }
 
-/* Smooth transitions */
-* {
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+.social:hover .social-handle,
+.social:focus-visible .social-handle {
+  grid-template-columns: 1fr;
+  margin-left: 0.45rem;
+  opacity: 1;
 }
 
-/* The flood ripples outward, but the text recolors instantly so it reads
-   against the new background from the very first frame. */
-.ripple-active * {
-  transition: color 0s, border-color 0s;
+@media (prefers-reduced-motion: reduce) {
+  .social-handle {
+    transition: opacity 0.15s ease;
+  }
+}
+
+/* Page-load stagger. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.19s; }
+.rise-4 { animation-delay: 0.26s; }
+.rise-5 { animation-delay: 0.33s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
 }
 
 /* Article prose styling */
@@ -69,7 +146,8 @@ header[role="banner"], header.sticky, nav {
   margin-top: 2em;
   margin-bottom: 1em;
   font-size: 1.5em;
-  font-weight: 700;
+  font-weight: 600;
+  font-family: var(--font-display), Georgia, serif;
 }
 
 .prose h3 {
@@ -77,6 +155,7 @@ header[role="banner"], header.sticky, nav {
   margin-bottom: 0.6em;
   font-size: 1.25em;
   font-weight: 600;
+  font-family: var(--font-display), Georgia, serif;
 }
 
 .prose p {
@@ -97,7 +176,7 @@ header[role="banner"], header.sticky, nav {
   border-radius: 0.5em;
   overflow-x: auto;
   margin-bottom: 1.25em;
-  background-color: rgba(160, 160, 160, 0.1) !important;
+  background-color: var(--card-bg) !important;
 }
 
 .prose code {
@@ -111,12 +190,15 @@ header[role="banner"], header.sticky, nav {
 }
 
 .prose a {
-  transition: all 0.2s ease;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--gold);
   padding-left: 1em;
   margin-left: 0;
   font-style: italic;
+  color: var(--muted);
 }

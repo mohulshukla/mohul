@@ -2,13 +2,12 @@ import Link from 'next/link';
 
 export default function ThoughtPage() {
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col items-center justify-center gap-6">
-      <p className="text-xl text-[var(--muted)]">revamping, more soon</p>
-      <Link
-        href="/thoughts"
-        className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-      >
-        ← back
+    <div className="max-w-2xl mx-auto px-6 pt-16 pb-24 rise">
+      <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-[var(--muted)] mb-6">
+        Revamping — more soon
+      </p>
+      <Link href="/thoughts" className="link text-sm">
+        ← back to thoughts
       </Link>
     </div>
   );
