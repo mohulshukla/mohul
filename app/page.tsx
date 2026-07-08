@@ -60,6 +60,11 @@ const uberkStats = [
 
 const projects = [
   {
+    name: 'Knicks Mosaic',
+    description:
+      'A mosaic engine that rebuilds any photo out of thousands of images — the portrait up top is me, made of Knicks moments. Hover or zoom in to explore the frames.',
+  },
+  {
     name: 'CoCo',
     href: 'https://www.youtube.com/watch?v=_LEueqT13xs',
     description:
@@ -119,17 +124,29 @@ const pastWork = [
 export default function Home() {
   return (
     <div className="min-h-screen">
-      <main className="max-w-3xl mx-auto px-6 pt-6 pb-24">
-        {/* Hero */}
-        <section className="mb-16 rise rise-1 flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
-          <div className="min-w-0 flex-1">
+      <main className="max-w-4xl mx-auto px-6 pt-6 pb-24">
+        {/* Hero. Mobile stacks name → mosaic → icons (centered) with the about
+            copy left-aligned; desktop is text-left / mosaic-right. See `.hero`. */}
+        <section className="hero mb-16 rise rise-1">
+          <div className="hero-head">
             <h1 className="font-display text-5xl font-medium tracking-tight text-[var(--foreground)] mb-3">
               Mohul Shukla
             </h1>
-            <p className="text-lg text-[var(--muted)] mb-6">
-              junior @ Berkeley EECS
+            <p className="text-lg text-[var(--muted)]">junior @ Berkeley EECS</p>
+          </div>
+
+          {/* Portrait rebuilt from ~1,000 New York Knicks frames. Hover reveals a
+              source frame; click/tap opens the fullscreen zoom viewer. */}
+          <div className="hero-mosaic w-56 sm:w-60 lg:w-80">
+            <MosaicPortrait className="rounded-lg shadow-md" />
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">
+              Me, made up of{" "}
+              <span className="text-[var(--gold)]">1,000+ Knicks moments</span>
             </p>
-            <div className="flex items-center gap-5 mb-8">
+          </div>
+
+          <div className="hero-social">
+            <div className="flex items-center justify-center gap-5 sm:justify-start">
               {socials.map(({ label, handle, href, icon }) => (
                 <a
                   key={label}
@@ -153,40 +170,29 @@ export default function Home() {
                 </a>
               ))}
             </div>
+          </div>
+
+          <div className="hero-about">
             <p className="text-[17px] leading-relaxed mb-5">
               I like to make things and solve hard problems. I&apos;m currently
-              working at{' '}
-              <ExternalLink href="https://robinhood.com">Robinhood</ExternalLink>{' '}
-              as a software engineer intern, integrating AI to automate finance
-              &amp; strategy workflows. On the side, I&apos;m building world
-              models and proactive AI at{' '}
-              <ExternalLink href="https://www.callaunchpad.org/">
-                Launchpad
+              working on accelerating proactive AI workflows for finance at Robinhood. Previously, I built a{' '}
+              <ExternalLink href="https://www.instagram.com/reel/DT3lD5mkx_6/">
+                meal-swipe selling app shut down by Berkeley
+              </ExternalLink>
+              , tinkered with{' '}
+              <ExternalLink href="https://www.youtube.com/@mohulshukla">
+                smart glasses to make them proactive
+              </ExternalLink>{' '}
+              and{' '}
+              <ExternalLink href="https://x.com/mohul_shukla/status/2037226258459656246">
+                control any app hands free
               </ExternalLink>
               .
             </p>
             <p className="text-[17px] leading-relaxed">
-              Previously, I built a marketplace called{' '}
-              <ExternalLink href="https://www.instagram.com/p/DT3lD5mkx_6/">
-                UBerk Eats
-              </ExternalLink>{' '}
-              for students to sell extra meal swipes at a discounted rate — shut
-              down in 15 days.
-            </p>
-          </div>
-
-          {/* Portrait rebuilt from ~1,000 New York Knicks frames. Hover reveals a
-              source frame; click/tap opens the fullscreen zoom viewer. No
-              overflow-hidden here so the hover preview can float past the edge. */}
-          <div className="w-56 shrink-0 self-start sm:w-60 lg:w-80">
-            <MosaicPortrait className="rounded-lg shadow-md" />
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">
-              me, in{" "}
-              <span className="text-[var(--gold)]">1,000+ Knicks frames</span>
-            </p>
-            <p className="mt-1 text-[11px] leading-snug text-[var(--muted)]">
-              Hover to peek at a frame, or tap to zoom in and see the photos it&apos;s
-              made of.
+              I&apos;m very interested in AI interfaces that amplify human
+              creativity and function. Would love to chat about anything personal
+              intelligence, tech x art, or consumer.
             </p>
           </div>
         </section>
@@ -283,8 +289,7 @@ export default function Home() {
         {/* Footer */}
         <footer className="pt-8 border-t border-[var(--border)]">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
-            Mohul Shukla · Berkeley, CA · press{' '}
-            <span className="text-[var(--gold)]">d</span> for dark
+            Mohul Shukla · Berkeley, CA
           </p>
         </footer>
       </main>
