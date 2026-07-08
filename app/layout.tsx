@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import ThemeKeyboard from "../components/ThemeKeyboard";
 import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
@@ -32,10 +33,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}
       >
+        <ThemeKeyboard />
         <Navbar />
         {children}
         <Analytics />
