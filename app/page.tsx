@@ -74,7 +74,7 @@ export default function Home() {
               source frame; click/tap opens the fullscreen zoom viewer. */}
           <div className="hero-mosaic w-56 sm:w-60 lg:w-80">
             <MosaicPortrait className="rounded-lg shadow-md" />
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">
+            <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">
               Me, made up of{" "}
               <span className="text-[var(--gold)]">1,000+ Knicks moments</span>
             </p>
