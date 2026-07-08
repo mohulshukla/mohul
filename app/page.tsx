@@ -1,5 +1,4 @@
 import MosaicPortrait from "../mosaic-engine/MosaicPortrait";
-import ClientOnly from "../components/ClientOnly";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -12,12 +11,19 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function ExternalLink({
   href,
   children,
+  className,
 }: {
   href: string;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className ? `link ${className}` : "link"}
+    >
       {children}
     </a>
   );
@@ -47,77 +53,6 @@ const socials = [
     handle: 'mohul_shukla',
     href: 'https://www.instagram.com/mohul_shukla/',
     icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z',
-  },
-];
-
-const uberkStats = [
-  '15 days',
-  '5M+ views',
-  '$2,000 paid out',
-  '$4,000 saved',
-  '+20% daily growth',
-];
-
-const projects = [
-  {
-    name: 'Knicks Mosaic',
-    description:
-      'A mosaic engine that rebuilds any photo out of thousands of images — the portrait up top is me, made of Knicks moments. Hover or zoom in to explore the frames.',
-  },
-  {
-    name: 'CoCo',
-    href: 'https://www.youtube.com/watch?v=_LEueqT13xs',
-    description:
-      'Gesture-controlled whiteboard with AI enhancements. Won HackPrinceton and selected by Google DeepMind — top 3 of 10,000+ Gemini-based projects in 2025 — to demo at the MLH AI roadshow in NYC.',
-  },
-  {
-    name: 'Hail Mary',
-    description: 'Training models to predict NBA statlines and betting with them.',
-  },
-  {
-    name: 'Grove',
-    description:
-      'Built the TikTok recommendation algorithm with custom control features to curate brainrot.',
-  },
-];
-
-const pastWork = [
-  {
-    org: 'BAIR',
-    role: 'Machine Learning Researcher',
-    description: (
-      <>
-        Multimodal AI research —{' '}
-        {/* Rendered client-only so the alphaXiv extension's badge injection can't
-            trigger a hydration mismatch. */}
-        <ClientOnly
-          fallback={
-            <a
-              href="https://arxiv.org/abs/2510.07355"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link"
-            >
-              arXiv:2510.07355
-            </a>
-          }
-        >
-          <ExternalLink href="https://arxiv.org/abs/2510.07355">
-            arXiv:2510.07355
-          </ExternalLink>
-        </ClientOnly>
-      </>
-    ),
-  },
-  {
-    org: 'OpSync Health',
-    role: 'Software Engineer Intern',
-    description: 'CRM voice agents, data ingestion, synchronization pipelines.',
-  },
-  {
-    org: 'Power My Analytics',
-    role: 'Software Engineer',
-    description: 'Automated test-driven connector development and RAG.',
   },
 ];
 
@@ -197,92 +132,44 @@ export default function Home() {
           </div>
         </section>
 
-        {/* UBerk Eats */}
-        <section className="mb-20 rise rise-3">
-          <Eyebrow>UBerk Eats — Co-founder</Eyebrow>
-          <p className="leading-relaxed mb-5">
-            A marketplace for Berkeley students to sell extra meal swipes at a
-            discount. Partnered with Uber Eats to give students $100K+ in
-            credits before Berkeley Dining shut it down after 15 days of
-            operation.
-          </p>
-          <p className="font-mono text-[13px] tabular-nums text-[var(--foreground)] mb-5">
-            {uberkStats.map((stat, i) => (
-              <span key={stat}>
-                {i > 0 && (
-                  <span className="text-[var(--gold)] mx-2.5">·</span>
-                )}
-                {stat}
-              </span>
-            ))}
-          </p>
-          <p className="text-sm text-[var(--muted)]">
-            Featured by{' '}
-            <ExternalLink href="https://www.dailycal.org/news/campus/student-run-meal-swipe-business-shuts-down-after-uc-berkeley-dining-response/article_985402b2-4f70-4341-b4ca-6a3255d5deb5.html">
-              Daily Cal
-            </ExternalLink>{' '}
-            and{' '}
-            <ExternalLink href="https://www.ktvu.com/video/fmc-li9sq5x0eugfwp1z">
-              Fox News
-            </ExternalLink>{' '}
-            —{' '}
-            <ExternalLink href="https://www.instagram.com/p/DT3lD5mkx_6/">
-              the announcement
-            </ExternalLink>
-          </p>
-        </section>
-
-        {/* Projects */}
-        <section className="mb-20 rise rise-4">
-          <Eyebrow>Projects</Eyebrow>
-          <div className="space-y-6">
-            {projects.map(({ name, href, description }) => (
-              <div key={name}>
-                <h4 className="font-medium mb-1">
-                  {href ? (
-                    <ExternalLink href={href}>{name}</ExternalLink>
-                  ) : (
-                    name
-                  )}
-                </h4>
-                <p
-                  className="text-[15px] text-[var(--muted)] leading-relaxed"
-                  suppressHydrationWarning
-                >
-                  {description}
-                </p>
-              </div>
-            ))}
-            <p className="text-[15px] text-[var(--muted)]">
-              Many more on{' '}
-              <ExternalLink href="https://github.com/mohulshukla">
-                GitHub
+        {/* Works */}
+        <section className="mb-20 rise rise-2">
+          <Eyebrow>Highlighted Works</Eyebrow>
+          <div className="space-y-4">
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+              <ExternalLink href="https://knicksmosaic.com" className="font-medium">
+                Knicks Mosaic
               </ExternalLink>
-              .
+              : the whole is bigger than the sum of its parts. create your own mosaic
             </p>
-          </div>
-        </section>
-
-        {/* Past Work */}
-        <section className="mb-20 rise rise-5">
-          <Eyebrow>Past Work</Eyebrow>
-          <div className="space-y-6">
-            {pastWork.map(({ org, role, description }) => (
-              <div key={org}>
-                <h4 className="font-medium mb-1">
-                  {org}{' '}
-                  <span className="font-normal text-[var(--muted)]">
-                    — {role}
-                  </span>
-                </h4>
-                <p
-                  className="text-[15px] text-[var(--muted)] leading-relaxed"
-                  suppressHydrationWarning
-                >
-                  {description}
-                </p>
-              </div>
-            ))}
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+              <ExternalLink
+                href="https://www.instagram.com/reel/DT3lD5mkx_6/"
+                className="font-medium"
+              >
+                UBerk Eats
+              </ExternalLink>
+              : meal-swipe selling marketplace. $4k saved, featured
+              on{' '}
+              <ExternalLink href="https://www.ktvu.com/video/fmc-li9sq5x0eugfwp1z">
+                Fox
+              </ExternalLink>{' '}
+              &{' '}
+              <ExternalLink href="https://www.dailycal.org/news/campus/student-run-meal-swipe-business-shuts-down-after-uc-berkeley-dining-response/article_985402b2-4f70-4341-b4ca-6a3255d5deb5.html">
+                Daily Cal
+              </ExternalLink>
+              , partnered with Uber Eats ($100k+ in creds)
+            </p>
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+              <ExternalLink
+                href="https://www.youtube.com/watch?v=_LEueqT13xs"
+                className="font-medium"
+              >
+                CoCo
+              </ExternalLink>
+              : gesture-controlled whiteboard. HackPrinceton winner, presented at
+              DeepMind&apos;s invitation.
+            </p>
           </div>
         </section>
 
