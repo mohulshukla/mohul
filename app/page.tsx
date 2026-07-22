@@ -2,7 +2,7 @@ import MosaicPortrait from "../mosaic-engine/MosaicPortrait";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--muted)] mb-6">
+    <h3 className="font-mono text-[13px] uppercase tracking-[0.25em] text-[var(--muted)] mb-6">
       {children}
     </h3>
   );
@@ -62,7 +62,7 @@ export default function Home() {
       <main className="max-w-4xl mx-auto px-6 pt-6 pb-24">
         {/* Hero. Mobile stacks name → mosaic → icons (centered) with the about
             copy left-aligned; desktop is text-left / mosaic-right. See `.hero`. */}
-        <section className="hero mb-16 rise rise-1">
+        <section className="hero mb-6 rise rise-1">
           <div className="hero-head">
             <h1 className="font-display text-5xl font-medium tracking-tight text-[var(--foreground)] mb-3">
               Mohul Shukla
@@ -110,7 +110,7 @@ export default function Home() {
           <div className="hero-about">
             <p className="text-[17px] leading-relaxed mb-5">
               I like to make things and solve hard problems. I&apos;m currently
-              working on accelerating proactive AI workflows for finance at Robinhood. Previously, I built a{' '}
+              working on proactive AI workflows for finance at Robinhood. Previously, I built a{' '}
               <ExternalLink href="https://www.instagram.com/reel/DT3lD5mkx_6/">
                 meal-swipe selling app shut down by Berkeley
               </ExternalLink>
@@ -172,13 +172,6 @@ export default function Home() {
             </p>
           </div>
         </section>
-
-        {/* Footer */}
-        <footer className="pt-8 border-t border-[var(--border)]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
-            Mohul Shukla · Berkeley, CA
-          </p>
-        </footer>
       </main>
     </div>
   );
