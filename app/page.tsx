@@ -2,7 +2,7 @@ import MosaicPortrait from "../mosaic-engine/MosaicPortrait";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-display text-2xl font-medium tracking-tight text-[var(--foreground)] mb-6">
+    <h3 className="font-mono text-[13px] uppercase tracking-[0.25em] text-[var(--muted)] mb-6">
       {children}
     </h3>
   );
@@ -156,13 +156,13 @@ export default function Home() {
         <section className="mb-20 rise rise-2">
           <Eyebrow>Highlighted Works</Eyebrow>
           <div className="space-y-4">
-            <p className="font-display text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
               <ExternalLink href="https://knicksmosaic.com" className="font-medium">
                 Knicks Mosaic
               </ExternalLink>
               : the whole is bigger than the sum of its parts. upload a reference image and create your own mosaic
             </p>
-            <p className="font-display text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
               <ExternalLink
                 href="https://www.instagram.com/reel/DT3lD5mkx_6/"
                 className="font-medium"
@@ -180,7 +180,7 @@ export default function Home() {
               </ExternalLink>
               , partnered with Uber Eats ($100k+ in creds)
             </p>
-            <p className="font-display text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
               <ExternalLink
                 href="https://www.youtube.com/watch?v=_LEueqT13xs"
                 className="font-medium"
