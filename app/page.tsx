@@ -2,7 +2,7 @@ import MosaicPortrait from "../mosaic-engine/MosaicPortrait";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-mono text-[13px] uppercase tracking-[0.25em] text-[var(--muted)] mb-6">
+    <h3 className="font-display text-2xl font-medium tracking-tight text-[var(--foreground)] mb-6">
       {children}
     </h3>
   );
@@ -104,13 +104,34 @@ export default function Home() {
                   </span>
                 </a>
               ))}
+              <a
+                href="mailto:mohul@berkeley.edu"
+                aria-label="Email"
+                className="social group flex items-center text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+              >
+                <svg
+                  className="w-5 h-5 shrink-0"
+                  fill="currentColor"
+                  viewBox="0 3.5 24 17"
+                  aria-hidden
+                >
+                  <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+                  <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+                </svg>
+                <span className="social-handle font-mono text-[13px]">
+                  <span>mohul@berkeley.edu</span>
+                </span>
+              </a>
             </div>
           </div>
 
           <div className="hero-about">
             <p className="text-[17px] leading-relaxed mb-5">
               I like to make things and solve hard problems. I&apos;m currently
-              working on proactive AI workflows for finance at Robinhood. Previously, I built a{' '}
+              exploring personal intelligence and making agents more aligned with humans.
+            </p>
+            <p className="text-[17px] leading-relaxed mb-5">
+              Previously, I built a{' '}
               <ExternalLink href="https://www.instagram.com/reel/DT3lD5mkx_6/">
                 meal-swipe selling app shut down by Berkeley
               </ExternalLink>
@@ -122,12 +143,11 @@ export default function Home() {
               <ExternalLink href="https://x.com/mohul_shukla/status/2037226258459656246">
                 control any app hands free
               </ExternalLink>
-              .
+              , and worked on finance eng at Robinhood.
             </p>
             <p className="text-[17px] leading-relaxed">
               I&apos;m very interested in AI interfaces that amplify human
-              creativity and function. Would love to chat about anything personal
-              intelligence, tech x art, or consumer.
+              creativity and function. Would love to chat!
             </p>
           </div>
         </section>
@@ -136,13 +156,13 @@ export default function Home() {
         <section className="mb-20 rise rise-2">
           <Eyebrow>Highlighted Works</Eyebrow>
           <div className="space-y-4">
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="font-display text-[15px] leading-relaxed text-[var(--muted)]">
               <ExternalLink href="https://knicksmosaic.com" className="font-medium">
                 Knicks Mosaic
               </ExternalLink>
-              : the whole is bigger than the sum of its parts. create your own mosaic
+              : the whole is bigger than the sum of its parts. upload a reference image and create your own mosaic
             </p>
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="font-display text-[15px] leading-relaxed text-[var(--muted)]">
               <ExternalLink
                 href="https://www.instagram.com/reel/DT3lD5mkx_6/"
                 className="font-medium"
@@ -160,7 +180,7 @@ export default function Home() {
               </ExternalLink>
               , partnered with Uber Eats ($100k+ in creds)
             </p>
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="font-display text-[15px] leading-relaxed text-[var(--muted)]">
               <ExternalLink
                 href="https://www.youtube.com/watch?v=_LEueqT13xs"
                 className="font-medium"
