@@ -2,7 +2,7 @@ import MosaicPortrait from "../mosaic-engine/MosaicPortrait";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-mono text-[13px] uppercase tracking-[0.25em] text-[var(--muted)] mb-6">
+    <h3 className="font-display text-2xl font-medium tracking-tight text-[var(--foreground)] mb-6">
       {children}
     </h3>
   );
@@ -59,10 +59,10 @@ const socials = [
 export default function Home() {
   return (
     <div className="min-h-screen">
-      <main className="max-w-4xl mx-auto px-6 pt-6 pb-24">
+      <main className="max-w-4xl lg:max-w-[58rem] mx-auto px-6 lg:px-5 pt-6 pb-24">
         {/* Hero. Mobile stacks name → mosaic → icons (centered) with the about
             copy left-aligned; desktop is text-left / mosaic-right. See `.hero`. */}
-        <section className="hero mb-6 rise rise-1">
+        <section className="hero mb-0 rise rise-1">
           <div className="hero-head">
             <h1 className="font-display text-5xl font-medium tracking-tight text-[var(--foreground)] mb-3">
               Mohul Shukla
@@ -74,9 +74,9 @@ export default function Home() {
               source frame; click/tap opens the fullscreen zoom viewer. */}
           <div className="hero-mosaic w-56 sm:w-60 lg:w-80">
             <MosaicPortrait className="rounded-lg shadow-md" />
-            <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">
-              Me, made up of{" "}
-              <span className="text-[var(--gold)]">1,000+ Knicks moments</span>
+            <p className="mt-2 text-center font-display text-[11px] text-[var(--muted)]">
+              me, made up of{" "}
+              <span className="text-[var(--gold)]">1000+ Knicks moments</span>
             </p>
           </div>
 
@@ -152,17 +152,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Works */}
         <section className="mb-20 rise rise-2">
-          <Eyebrow>Highlighted Works</Eyebrow>
+          <Eyebrow>Highlights</Eyebrow>
           <div className="space-y-4">
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="text-[17px] leading-relaxed">
               <ExternalLink href="https://knicksmosaic.com" className="font-medium">
                 Knicks Mosaic
               </ExternalLink>
-              : the whole is bigger than the sum of its parts. upload a reference image and create your own mosaic
+              : the whole is greater than the sum of its parts
             </p>
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="text-[17px] leading-relaxed">
               <ExternalLink
                 href="https://www.instagram.com/reel/DT3lD5mkx_6/"
                 className="font-medium"
@@ -180,7 +179,7 @@ export default function Home() {
               </ExternalLink>
               , partnered with Uber Eats ($100k+ in creds)
             </p>
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="text-[17px] leading-relaxed">
               <ExternalLink
                 href="https://www.youtube.com/watch?v=_LEueqT13xs"
                 className="font-medium"

@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header>
-      <div className="max-w-4xl mx-auto px-6 pt-8 pb-4 flex items-center justify-end">
+      <div className="max-w-4xl lg:max-w-[58rem] mx-auto px-6 lg:px-5 pt-8 pb-4 flex items-center justify-end">
         <nav className="flex items-center gap-6">
           {links.map(({ href, label }) => (
             <Link

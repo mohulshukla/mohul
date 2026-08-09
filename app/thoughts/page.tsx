@@ -1,6 +1,6 @@
 export default function Thoughts() {
   return (
-    <div className="max-w-2xl mx-auto px-6 pt-16 pb-24 rise">
+    <div className="max-w-2xl mx-auto px-6 lg:px-5 pt-16 pb-24 rise">
       <h1 className="font-display text-4xl font-medium tracking-tight mb-4">
         Thoughts
       </h1>
