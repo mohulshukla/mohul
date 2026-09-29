@@ -132,7 +132,7 @@ export default function Home() {
             </p>
             <p className="text-[17px] leading-relaxed mb-5">
               Previously, I built a{' '}
-              <ExternalLink href="https://www.instagram.com/reel/DT3lD5mkx_6/">
+              <ExternalLink href="https://www.instagram.com/p/DT3lD5mkx_6/">
                 meal-swipe selling app shut down by Berkeley
               </ExternalLink>
               , tinkered with{' '}
@@ -163,7 +163,7 @@ export default function Home() {
             </p>
             <p className="text-[17px] leading-relaxed">
               <ExternalLink
-                href="https://www.instagram.com/reel/DT3lD5mkx_6/"
+                href="https://www.instagram.com/p/DT3lD5mkx_6/"
                 className="font-medium"
               >
                 UBerk Eats
@@ -181,13 +181,12 @@ export default function Home() {
             </p>
             <p className="text-[17px] leading-relaxed">
               <ExternalLink
-                href="https://www.youtube.com/watch?v=_LEueqT13xs"
+                href="https://www.rushilsaraf.com/projects/reflections/writeup/"
                 className="font-medium"
               >
-                CoCo
+                Reflections
               </ExternalLink>
-              : gesture-controlled whiteboard. HackPrinceton winner, presented at
-              DeepMind&apos;s invitation.
+              : smart glasses that remember conversations &amp; intervene proactively
             </p>
           </div>
         </section>
