@@ -62,7 +62,7 @@ export default function Home() {
       <main className="max-w-4xl lg:max-w-[58rem] mx-auto px-6 lg:px-5 pt-6 pb-24">
         {/* Hero. Mobile stacks name → mosaic → icons (centered) with the about
             copy left-aligned; desktop is text-left / mosaic-right. See `.hero`. */}
-        <section className="hero mb-0 rise rise-1">
+        <section className="hero rise rise-1">
           <div className="hero-head">
             <h1 className="font-display text-5xl font-medium tracking-tight text-[var(--foreground)] mb-3">
               Mohul Shukla

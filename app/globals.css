@@ -143,6 +143,12 @@ body {
    can differ per breakpoint without rendering the mosaic twice. */
 .hero {
   display: grid;
+  /* Section break before Highlights. The hero's height is whichever column is
+     taller: below 1024px that's always the text, so the grid ends flush with
+     the last paragraph and needs this margin. At 1024px and up the mosaic
+     column overhangs the text by about this much and already supplies the gap,
+     so the margin is dropped there (see the lg block below). */
+  margin-bottom: 3rem;
   gap: 1.5rem;
   grid-template-columns: 1fr;
   grid-template-areas:
@@ -198,6 +204,12 @@ body {
 
   .hero-mosaic {
     align-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    margin-bottom: 0;
   }
 }
 
