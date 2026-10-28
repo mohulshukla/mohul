@@ -80,7 +80,9 @@ body {
   text-decoration-color: var(--accent);
 }
 
-/* Social handle: hidden until its icon is hovered, then unfurls to the side. */
+/* Email handle: hidden until the envelope is hovered, then unfurls to the side.
+   Only the email link carries `.social` + `.social-handle` — the other icons
+   are plain links with no hover expansion. */
 .social-handle {
   display: inline-grid;
   grid-template-columns: 0fr;
