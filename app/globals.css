@@ -7,18 +7,17 @@
   --border: #e5e5e5;
   --muted: #000000;
   --accent: #003262;
-  --gold: #c69214;
 }
 
-/* Dark mode: true black background, California gold accent. Toggled with "d". */
+/* Dark mode: true black background, lightened Berkeley blue accent so it stays
+   legible on black. Toggled with "d". */
 .dark {
   --background: #000000;
   --foreground: #e8e6df;
   --card-bg: #0a0a0a;
   --border: #1a1a1a;
   --muted: #8d97a5;
-  --accent: #fdb515;
-  --gold: #fdb515;
+  --accent: #7eb3d8;
 }
 
 @theme inline {
@@ -28,7 +27,6 @@
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-gold: var(--gold);
   /* shadcn-style aliases used by the ported mosaic-engine components. */
   --color-card: var(--card-bg);
   --color-popover: var(--card-bg);
@@ -54,10 +52,6 @@ body {
 ::before,
 ::after {
   border-color: var(--border);
-}
-
-::selection {
-  background: rgba(253, 181, 21, 0.35);
 }
 
 :focus-visible {
@@ -118,10 +112,9 @@ body {
 .hero {
   display: grid;
   /* Section break before Highlights. The hero's height is whichever column is
-     taller: below 1024px that's always the text, so the grid ends flush with
-     the last paragraph and needs this margin. At 1024px and up the mosaic
-     column overhangs the text by about this much and already supplies the gap,
-     so the margin is dropped there (see the lg block below). */
+     taller, so this margin is applied at every width rather than leaning on the
+     mosaic column to overhang the text and supply the gap -- that overhang
+     disappears the moment the bio grows by a line. */
   margin-bottom: 3rem;
   gap: 1.5rem;
   grid-template-columns: 1fr;
@@ -178,12 +171,6 @@ body {
 
   .hero-mosaic {
     align-self: end;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero {
-    margin-bottom: 0;
   }
 }
 
@@ -246,7 +233,7 @@ body {
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--accent);
   padding-left: 1em;
   margin-left: 0;
   font-style: italic;

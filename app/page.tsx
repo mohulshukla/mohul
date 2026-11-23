@@ -72,7 +72,9 @@ export default function Home() {
             <MosaicPortrait className="rounded-lg shadow-md" />
             <p className="mt-2 text-center font-display text-[11px] text-[var(--muted)]">
               me, made up of{" "}
-              <span className="text-[var(--gold)]">1000+ Knicks moments</span>
+              <span className="font-semibold text-[var(--foreground)]">
+                1000+ Knicks moments
+              </span>
             </p>
           </div>
 
@@ -120,8 +122,9 @@ export default function Home() {
 
           <div className="hero-about">
             <p className="text-[17px] leading-relaxed mb-5">
-              I like to make things and solve hard problems. I&apos;m currently
-              exploring personal intelligence and making agents more aligned with humans.
+              I&apos;m a junior studying EECS at Berkeley. Currently I&apos;m
+              exploring personal intelligence and making AI systems that empower
+              humans.
             </p>
             <p className="text-[17px] leading-relaxed mb-5">
               Previously, I built a{' '}
@@ -140,7 +143,11 @@ export default function Home() {
             </p>
             <p className="text-[17px] leading-relaxed">
               I&apos;m very interested in AI interfaces that amplify human
-              creativity and function. Would love to chat!
+              creativity and function. I&apos;m also involved in{' '}
+              <ExternalLink href="https://calllaunchpad.org">
+                Launchpad
+              </ExternalLink>
+              , a creative machine learning club at Berkeley.
             </p>
           </div>
         </section>
